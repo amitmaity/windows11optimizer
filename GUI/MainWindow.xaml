@@ -1,0 +1,217 @@
+<Window
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Win11 Optimizer"
+    Width="960" Height="680"
+    MinWidth="800" MinHeight="550"
+    WindowStartupLocation="CenterScreen"
+    Background="#1e1e2e"
+    Foreground="#cdd6f4"
+    FontFamily="Segoe UI"
+    FontSize="13">
+
+    <Window.Resources>
+        <!-- Dark theme colors -->
+        <SolidColorBrush x:Key="BgPrimary" Color="#1e1e2e"/>
+        <SolidColorBrush x:Key="BgSecondary" Color="#181825"/>
+        <SolidColorBrush x:Key="BgTertiary" Color="#313244"/>
+        <SolidColorBrush x:Key="BgHover" Color="#45475a"/>
+        <SolidColorBrush x:Key="AccentBlue" Color="#89b4fa"/>
+        <SolidColorBrush x:Key="AccentGreen" Color="#a6e3a1"/>
+        <SolidColorBrush x:Key="AccentRed" Color="#f38ba8"/>
+        <SolidColorBrush x:Key="AccentYellow" Color="#f9e2af"/>
+        <SolidColorBrush x:Key="TextPrimary" Color="#cdd6f4"/>
+        <SolidColorBrush x:Key="TextSecondary" Color="#a6adc8"/>
+        <SolidColorBrush x:Key="TextMuted" Color="#6c7086"/>
+        <SolidColorBrush x:Key="BorderColor" Color="#45475a"/>
+
+        <!-- Button style -->
+        <Style x:Key="ActionButton" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource BgTertiary}"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderColor}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="16,8"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="6"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="{StaticResource BgHover}"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="PrimaryButton" TargetType="Button" BasedOn="{StaticResource ActionButton}">
+            <Setter Property="Background" Value="#3b5998"/>
+            <Setter Property="BorderBrush" Value="#4a6baf"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+
+        <Style x:Key="DangerButton" TargetType="Button" BasedOn="{StaticResource ActionButton}">
+            <Setter Property="Background" Value="#6b2737"/>
+            <Setter Property="BorderBrush" Value="#8b3a4a"/>
+        </Style>
+
+        <!-- Category ListBox item style -->
+        <Style x:Key="CategoryItem" TargetType="ListBoxItem">
+            <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="14,10"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Border x:Name="border"
+                                Background="Transparent"
+                                CornerRadius="6"
+                                Margin="4,1"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="{StaticResource BgTertiary}"/>
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="{StaticResource BgTertiary}"/>
+                                <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource AccentBlue}"/>
+                                <Setter TargetName="border" Property="BorderThickness" Value="0,0,3,0"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- CheckBox style -->
+        <Style x:Key="TweakCheckBox" TargetType="CheckBox">
+            <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="0,0,0,0"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <!-- ScrollBar dark theme -->
+        <Style TargetType="ScrollViewer">
+            <Setter Property="Background" Value="Transparent"/>
+        </Style>
+
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- HEADER -->
+        <Border Grid.Row="0" Background="{StaticResource BgSecondary}" Padding="20,14" BorderThickness="0,0,0,1" BorderBrush="{StaticResource BorderColor}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Vertical">
+                    <TextBlock Text="Win11 Optimizer" FontSize="20" FontWeight="Bold" Foreground="{StaticResource AccentBlue}"/>
+                    <TextBlock Text="Debloat, optimize, and reclaim your Windows 11 system" FontSize="11" Foreground="{StaticResource TextMuted}" Margin="0,2,0,0"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="BtnSelectAll" Content="Select All" Style="{StaticResource ActionButton}" Margin="0,0,8,0"/>
+                    <Button x:Name="BtnDeselectAll" Content="Deselect All" Style="{StaticResource ActionButton}" Margin="0,0,8,0"/>
+                    <Button x:Name="BtnRecommended" Content="&#x2605; Recommended" Style="{StaticResource ActionButton}" Foreground="{StaticResource AccentYellow}"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- MAIN CONTENT -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="200"/>
+                <ColumnDefinition Width="1"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- CATEGORY SIDEBAR -->
+            <Border Grid.Column="0" Background="{StaticResource BgSecondary}">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="CATEGORIES" FontSize="10" FontWeight="Bold"
+                               Foreground="{StaticResource TextMuted}" Margin="18,14,0,8"
+                               LetterSpacing="1"/>
+                    <ListBox x:Name="CategoryList"
+                             Background="Transparent"
+                             BorderThickness="0"
+                             ItemContainerStyle="{StaticResource CategoryItem}"
+                             Padding="4,0"/>
+                </DockPanel>
+            </Border>
+
+            <!-- DIVIDER -->
+            <Border Grid.Column="1" Background="{StaticResource BorderColor}"/>
+
+            <!-- TWEAKS PANEL -->
+            <Border Grid.Column="2" Background="{StaticResource BgPrimary}">
+                <DockPanel>
+                    <!-- Category Header -->
+                    <Border DockPanel.Dock="Top" Padding="20,12" Background="{StaticResource BgPrimary}" BorderThickness="0,0,0,1" BorderBrush="{StaticResource BorderColor}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="CategoryTitle" Grid.Column="0" Text="Telemetry" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="CategoryCount" Grid.Column="1" Text="0 tweaks" FontSize="11" Foreground="{StaticResource TextMuted}" VerticalAlignment="Center"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- Tweaks ScrollViewer -->
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0">
+                        <StackPanel x:Name="TweaksPanel" Margin="12,8,12,8"/>
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+        </Grid>
+
+        <!-- FOOTER -->
+        <Border Grid.Row="2" Background="{StaticResource BgSecondary}" Padding="16,10" BorderThickness="0,1,0,0" BorderBrush="{StaticResource BorderColor}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Status -->
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock x:Name="StatusIcon" Text="&#x25CF;" Foreground="{StaticResource AccentGreen}" FontSize="10" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                    <TextBlock x:Name="StatusText" Text="Ready" FontSize="11" Foreground="{StaticResource TextSecondary}" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <!-- Action Buttons -->
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button x:Name="BtnViewBackups" Content="&#x1F4C2; View Backups" Style="{StaticResource ActionButton}" Margin="0,0,8,0"/>
+                    <Button x:Name="BtnRevert" Content="&#x21A9; Revert to Default" Style="{StaticResource DangerButton}" Margin="0,0,8,0"/>
+                    <Button x:Name="BtnApply" Content="&#x2713; Create Backup &amp; Apply" Style="{StaticResource PrimaryButton}"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
