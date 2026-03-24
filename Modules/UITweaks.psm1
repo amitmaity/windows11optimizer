@@ -1,4 +1,4 @@
-function Ensure-RegistryPath {
+function Initialize-RegistryPath {
     param([string]$Path)
 
     if (-not (Test-Path $Path)) {
@@ -31,8 +31,8 @@ function Set-DefaultRegistryValue {
 
 function Disable-Widgets {
     $path = "HKLM:\SOFTWARE\Policies\Microsoft\Dsh"
-    Ensure-RegistryPath -Path $path
-    Ensure-RegistryPath -Path "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced"
+    Initialize-RegistryPath -Path $path
+    Initialize-RegistryPath -Path "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced"
     Set-ItemProperty -Path $path -Name "AllowNewsAndInterests" -Type DWord -Value 0 -Force
 
     $pathUser = "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced"
@@ -40,7 +40,7 @@ function Disable-Widgets {
 }
 
 function Enable-Widgets {
-    Ensure-RegistryPath -Path "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced"
+    Initialize-RegistryPath -Path "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced"
     Remove-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Microsoft\Dsh" -Name "AllowNewsAndInterests" -ErrorAction SilentlyContinue
     Set-ItemProperty -Path "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced" -Name "TaskbarDa" -Type DWord -Value 1 -Force
 }
@@ -54,12 +54,12 @@ function Get-WidgetsStatus {
 
 function Disable-SearchHighlights {
     $path = "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\SearchSettings"
-    Ensure-RegistryPath -Path $path
+    Initialize-RegistryPath -Path $path
     Set-ItemProperty -Path $path -Name "IsDynamicSearchBoxEnabled" -Type DWord -Value 0 -Force
 }
 
 function Enable-SearchHighlights {
-    Ensure-RegistryPath -Path "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\SearchSettings"
+    Initialize-RegistryPath -Path "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\SearchSettings"
     Set-ItemProperty -Path "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\SearchSettings" -Name "IsDynamicSearchBoxEnabled" -Type DWord -Value 1 -Force
 }
 
@@ -72,12 +72,12 @@ function Get-SearchHighlightsStatus {
 
 function Disable-ChatIcon {
     $path = "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced"
-    Ensure-RegistryPath -Path $path
+    Initialize-RegistryPath -Path $path
     Set-ItemProperty -Path $path -Name "TaskbarMn" -Type DWord -Value 0 -Force
 }
 
 function Enable-ChatIcon {
-    Ensure-RegistryPath -Path "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced"
+    Initialize-RegistryPath -Path "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced"
     Set-ItemProperty -Path "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced" -Name "TaskbarMn" -Type DWord -Value 1 -Force
 }
 
@@ -90,7 +90,7 @@ function Get-ChatIconStatus {
 
 function Disable-ModernContextMenu {
     $path = "HKCU:\SOFTWARE\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32"
-    Ensure-RegistryPath -Path $path
+    Initialize-RegistryPath -Path $path
     Set-DefaultRegistryValue -Path $path -Value ""
 }
 
@@ -104,12 +104,12 @@ function Get-ModernContextMenuStatus {
 
 function Disable-SnapAssistSuggestions {
     $path = "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced"
-    Ensure-RegistryPath -Path $path
+    Initialize-RegistryPath -Path $path
     Set-ItemProperty -Path $path -Name "SnapAssist" -Type DWord -Value 0 -Force
 }
 
 function Enable-SnapAssistSuggestions {
-    Ensure-RegistryPath -Path "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced"
+    Initialize-RegistryPath -Path "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced"
     Set-ItemProperty -Path "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced" -Name "SnapAssist" -Type DWord -Value 1 -Force
 }
 
@@ -122,7 +122,7 @@ function Get-SnapAssistSuggestionsStatus {
 
 function Disable-TipsNotifications {
     $path = "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\ContentDeliveryManager"
-    Ensure-RegistryPath -Path $path
+    Initialize-RegistryPath -Path $path
     Set-ItemProperty -Path $path -Name "SubscribedContent-338389Enabled" -Type DWord -Value 0 -Force
     Set-ItemProperty -Path $path -Name "SubscribedContent-310093Enabled" -Type DWord -Value 0 -Force
     Set-ItemProperty -Path $path -Name "SubscribedContent-338393Enabled" -Type DWord -Value 0 -Force
@@ -130,7 +130,7 @@ function Disable-TipsNotifications {
 
 function Enable-TipsNotifications {
     $path = "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\ContentDeliveryManager"
-    Ensure-RegistryPath -Path $path
+    Initialize-RegistryPath -Path $path
     Set-ItemProperty -Path $path -Name "SubscribedContent-338389Enabled" -Type DWord -Value 1 -Force
     Set-ItemProperty -Path $path -Name "SubscribedContent-310093Enabled" -Type DWord -Value 1 -Force
     Set-ItemProperty -Path $path -Name "SubscribedContent-338393Enabled" -Type DWord -Value 1 -Force
@@ -145,8 +145,8 @@ function Get-TipsNotificationsStatus {
 
 function Disable-StartMenuRecommended {
     $path = "HKLM:\SOFTWARE\Policies\Microsoft\Windows\Explorer"
-    Ensure-RegistryPath -Path $path
-    Ensure-RegistryPath -Path "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced"
+    Initialize-RegistryPath -Path $path
+    Initialize-RegistryPath -Path "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced"
     Set-ItemProperty -Path $path -Name "HideRecommendedSection" -Type DWord -Value 1 -Force
 
     $pathUser = "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced"
@@ -154,7 +154,7 @@ function Disable-StartMenuRecommended {
 }
 
 function Enable-StartMenuRecommended {
-    Ensure-RegistryPath -Path "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced"
+    Initialize-RegistryPath -Path "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced"
     Remove-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\Explorer" -Name "HideRecommendedSection" -ErrorAction SilentlyContinue
     Set-ItemProperty -Path "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced" -Name "Start_IrisRecommendations" -Type DWord -Value 1 -Force
 }
@@ -167,12 +167,12 @@ function Get-StartMenuRecommendedStatus {
 }
 
 function Disable-TaskViewButton {
-    Ensure-RegistryPath -Path "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced"
+    Initialize-RegistryPath -Path "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced"
     Set-ItemProperty -Path "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced" -Name "ShowTaskViewButton" -Type DWord -Value 0 -Force
 }
 
 function Enable-TaskViewButton {
-    Ensure-RegistryPath -Path "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced"
+    Initialize-RegistryPath -Path "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced"
     Set-ItemProperty -Path "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced" -Name "ShowTaskViewButton" -Type DWord -Value 1 -Force
 }
 

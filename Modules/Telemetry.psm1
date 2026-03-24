@@ -1,4 +1,4 @@
-function Ensure-RegistryPath {
+function Initialize-RegistryPath {
     param([string]$Path)
 
     if (-not (Test-Path $Path)) {
@@ -7,15 +7,15 @@ function Ensure-RegistryPath {
 }
 
 function Disable-Telemetry {
-    Ensure-RegistryPath -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\DataCollection"
-    Ensure-RegistryPath -Path "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\DataCollection"
+    Initialize-RegistryPath -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\DataCollection"
+    Initialize-RegistryPath -Path "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\DataCollection"
     Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\DataCollection" -Name "AllowTelemetry" -Type DWord -Value 0 -Force
     Set-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\DataCollection" -Name "AllowTelemetry" -Type DWord -Value 0 -Force
 }
 
 function Enable-Telemetry {
-    Ensure-RegistryPath -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\DataCollection"
-    Ensure-RegistryPath -Path "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\DataCollection"
+    Initialize-RegistryPath -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\DataCollection"
+    Initialize-RegistryPath -Path "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\DataCollection"
     Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\DataCollection" -Name "AllowTelemetry" -Type DWord -Value 3 -Force
     Set-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\DataCollection" -Name "AllowTelemetry" -Type DWord -Value 3 -Force
 }
@@ -29,7 +29,7 @@ function Get-TelemetryStatus {
 
 function Disable-DiagnosticData {
     $path = "HKLM:\SOFTWARE\Policies\Microsoft\Windows\DataCollection"
-    Ensure-RegistryPath -Path $path
+    Initialize-RegistryPath -Path $path
     Set-ItemProperty -Path $path -Name "AllowTelemetry" -Type DWord -Value 0 -Force
     Set-ItemProperty -Path $path -Name "LimitDiagnosticLogCollection" -Type DWord -Value 1 -Force
     Set-ItemProperty -Path $path -Name "DisableOneSettingsDownloads" -Type DWord -Value 1 -Force
@@ -50,7 +50,7 @@ function Get-DiagnosticDataStatus {
 
 function Disable-FeedbackNotifications {
     $path = "HKCU:\SOFTWARE\Microsoft\Siuf\Rules"
-    Ensure-RegistryPath -Path $path
+    Initialize-RegistryPath -Path $path
     Set-ItemProperty -Path $path -Name "NumberOfSIUFInPeriod" -Type DWord -Value 0 -Force
     Set-ItemProperty -Path $path -Name "PeriodInNanoSeconds" -Type DWord -Value 0 -Force
 }
@@ -67,12 +67,12 @@ function Get-FeedbackNotificationsStatus {
 }
 
 function Disable-AppLaunchTracking {
-    Ensure-RegistryPath -Path "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced"
+    Initialize-RegistryPath -Path "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced"
     Set-ItemProperty -Path "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced" -Name "Start_TrackProgs" -Type DWord -Value 0 -Force
 }
 
 function Enable-AppLaunchTracking {
-    Ensure-RegistryPath -Path "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced"
+    Initialize-RegistryPath -Path "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced"
     Set-ItemProperty -Path "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced" -Name "Start_TrackProgs" -Type DWord -Value 1 -Force
 }
 
@@ -85,7 +85,7 @@ function Get-AppLaunchTrackingStatus {
 
 function Disable-ActivityHistory {
     $path = "HKLM:\SOFTWARE\Policies\Microsoft\Windows\System"
-    Ensure-RegistryPath -Path $path
+    Initialize-RegistryPath -Path $path
     Set-ItemProperty -Path $path -Name "EnableActivityFeed" -Type DWord -Value 0 -Force
     Set-ItemProperty -Path $path -Name "PublishUserActivities" -Type DWord -Value 0 -Force
     Set-ItemProperty -Path $path -Name "UploadUserActivities" -Type DWord -Value 0 -Force
@@ -107,7 +107,7 @@ function Get-ActivityHistoryStatus {
 
 function Disable-TailoredExperiences {
     $path = "HKCU:\SOFTWARE\Policies\Microsoft\Windows\CloudContent"
-    Ensure-RegistryPath -Path $path
+    Initialize-RegistryPath -Path $path
     Set-ItemProperty -Path $path -Name "DisableTailoredExperiencesWithDiagnosticData" -Type DWord -Value 1 -Force
 }
 
@@ -124,12 +124,12 @@ function Get-TailoredExperiencesStatus {
 
 function Disable-AdvertisingID {
     $path = "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\AdvertisingInfo"
-    Ensure-RegistryPath -Path $path
+    Initialize-RegistryPath -Path $path
     Set-ItemProperty -Path $path -Name "Enabled" -Type DWord -Value 0 -Force
 }
 
 function Enable-AdvertisingID {
-    Ensure-RegistryPath -Path "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\AdvertisingInfo"
+    Initialize-RegistryPath -Path "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\AdvertisingInfo"
     Set-ItemProperty -Path "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\AdvertisingInfo" -Name "Enabled" -Type DWord -Value 1 -Force
 }
 
@@ -142,12 +142,12 @@ function Get-AdvertisingIDStatus {
 
 function Disable-ErrorReporting {
     $path = "HKLM:\SOFTWARE\Microsoft\Windows\Windows Error Reporting"
-    Ensure-RegistryPath -Path $path
+    Initialize-RegistryPath -Path $path
     Set-ItemProperty -Path $path -Name "Disabled" -Type DWord -Value 1 -Force
 }
 
 function Enable-ErrorReporting {
-    Ensure-RegistryPath -Path "HKLM:\SOFTWARE\Microsoft\Windows\Windows Error Reporting"
+    Initialize-RegistryPath -Path "HKLM:\SOFTWARE\Microsoft\Windows\Windows Error Reporting"
     Set-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\Windows\Windows Error Reporting" -Name "Disabled" -Type DWord -Value 0 -Force
 }
 
@@ -160,7 +160,7 @@ function Get-ErrorReportingStatus {
 
 function Disable-CustomerExperience {
     $path = "HKLM:\SOFTWARE\Policies\Microsoft\SQMClient\Windows"
-    Ensure-RegistryPath -Path $path
+    Initialize-RegistryPath -Path $path
     Set-ItemProperty -Path $path -Name "CEIPEnable" -Type DWord -Value 0 -Force
 }
 

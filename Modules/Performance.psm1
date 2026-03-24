@@ -1,4 +1,4 @@
-function Ensure-RegistryPath {
+function Initialize-RegistryPath {
     param([string]$Path)
 
     if (-not (Test-Path $Path)) {
@@ -8,21 +8,21 @@ function Ensure-RegistryPath {
 
 function Disable-VisualEffects {
     $path = "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\VisualEffects"
-    Ensure-RegistryPath -Path $path
+    Initialize-RegistryPath -Path $path
     Set-ItemProperty -Path $path -Name "VisualFXSetting" -Type DWord -Value 2 -Force
 
     $advPath = "HKCU:\Control Panel\Desktop"
-    Ensure-RegistryPath -Path $advPath
+    Initialize-RegistryPath -Path $advPath
     Set-ItemProperty -Path $advPath -Name "UserPreferencesMask" -Type Binary -Value ([byte[]](0x90,0x12,0x03,0x80,0x10,0x00,0x00,0x00)) -Force
 }
 
 function Enable-VisualEffects {
     $path = "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\VisualEffects"
-    Ensure-RegistryPath -Path $path
+    Initialize-RegistryPath -Path $path
     Set-ItemProperty -Path $path -Name "VisualFXSetting" -Type DWord -Value 1 -Force
 
     $advPath = "HKCU:\Control Panel\Desktop"
-    Ensure-RegistryPath -Path $advPath
+    Initialize-RegistryPath -Path $advPath
     Set-ItemProperty -Path $advPath -Name "UserPreferencesMask" -Type Binary -Value ([byte[]](0x9E,0x3E,0x07,0x80,0x12,0x00,0x00,0x00)) -Force
 }
 
@@ -79,17 +79,17 @@ function Get-HighPerformancePowerStatus {
 
 function Disable-GameBar {
     $path = "HKCU:\SOFTWARE\Microsoft\GameBar"
-    Ensure-RegistryPath -Path $path
+    Initialize-RegistryPath -Path $path
     Set-ItemProperty -Path $path -Name "AutoGameModeEnabled" -Type DWord -Value 0 -Force
     Set-ItemProperty -Path $path -Name "UseNexusForGameBarEnabled" -Type DWord -Value 0 -Force
 
     $pathPolicy = "HKLM:\SOFTWARE\Policies\Microsoft\Windows\GameDVR"
-    Ensure-RegistryPath -Path $pathPolicy
+    Initialize-RegistryPath -Path $pathPolicy
     Set-ItemProperty -Path $pathPolicy -Name "AllowGameDVR" -Type DWord -Value 0 -Force
 }
 
 function Enable-GameBar {
-    Ensure-RegistryPath -Path "HKCU:\SOFTWARE\Microsoft\GameBar"
+    Initialize-RegistryPath -Path "HKCU:\SOFTWARE\Microsoft\GameBar"
     Set-ItemProperty -Path "HKCU:\SOFTWARE\Microsoft\GameBar" -Name "AutoGameModeEnabled" -Type DWord -Value 1 -Force
     Set-ItemProperty -Path "HKCU:\SOFTWARE\Microsoft\GameBar" -Name "UseNexusForGameBarEnabled" -Type DWord -Value 1 -Force
     Remove-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\GameDVR" -Name "AllowGameDVR" -ErrorAction SilentlyContinue
@@ -103,12 +103,12 @@ function Get-GameBarStatus {
 }
 
 function Disable-GameMode {
-    Ensure-RegistryPath -Path "HKCU:\SOFTWARE\Microsoft\GameBar"
+    Initialize-RegistryPath -Path "HKCU:\SOFTWARE\Microsoft\GameBar"
     Set-ItemProperty -Path "HKCU:\SOFTWARE\Microsoft\GameBar" -Name "AllowAutoGameMode" -Type DWord -Value 0 -Force
 }
 
 function Enable-GameMode {
-    Ensure-RegistryPath -Path "HKCU:\SOFTWARE\Microsoft\GameBar"
+    Initialize-RegistryPath -Path "HKCU:\SOFTWARE\Microsoft\GameBar"
     Set-ItemProperty -Path "HKCU:\SOFTWARE\Microsoft\GameBar" -Name "AllowAutoGameMode" -Type DWord -Value 1 -Force
 }
 
@@ -121,7 +121,7 @@ function Get-GameModeStatus {
 
 function Disable-StartupDelay {
     $path = "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Serialize"
-    Ensure-RegistryPath -Path $path
+    Initialize-RegistryPath -Path $path
     Set-ItemProperty -Path $path -Name "StartupDelayInMSec" -Type DWord -Value 0 -Force
 }
 
@@ -195,7 +195,7 @@ function Invoke-TempCleanup {
 
 function Disable-MouseAcceleration {
     $path = "HKCU:\Control Panel\Mouse"
-    Ensure-RegistryPath -Path $path
+    Initialize-RegistryPath -Path $path
     Set-ItemProperty -Path $path -Name "MouseSpeed" -Type String -Value "0" -Force
     Set-ItemProperty -Path $path -Name "MouseThreshold1" -Type String -Value "0" -Force
     Set-ItemProperty -Path $path -Name "MouseThreshold2" -Type String -Value "0" -Force
@@ -203,7 +203,7 @@ function Disable-MouseAcceleration {
 
 function Enable-MouseAcceleration {
     $path = "HKCU:\Control Panel\Mouse"
-    Ensure-RegistryPath -Path $path
+    Initialize-RegistryPath -Path $path
     Set-ItemProperty -Path $path -Name "MouseSpeed" -Type String -Value "1" -Force
     Set-ItemProperty -Path $path -Name "MouseThreshold1" -Type String -Value "6" -Force
     Set-ItemProperty -Path $path -Name "MouseThreshold2" -Type String -Value "10" -Force

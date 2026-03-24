@@ -155,8 +155,7 @@
             <Border Grid.Column="0" Background="{StaticResource BgSecondary}">
                 <DockPanel>
                     <TextBlock DockPanel.Dock="Top" Text="CATEGORIES" FontSize="10" FontWeight="Bold"
-                               Foreground="{StaticResource TextMuted}" Margin="18,14,0,8"
-                               LetterSpacing="1"/>
+                               Foreground="{StaticResource TextMuted}" Margin="18,14,0,8"/>
                     <ListBox x:Name="CategoryList"
                              Background="Transparent"
                              BorderThickness="0"
