@@ -193,13 +193,35 @@ function New-TweakCard {
     }
 
     $checkbox.Add_Checked({
-        $script:tweakSelectionState[$this.Tag] = $true
-        $nameBlock.Foreground = [System.Windows.Media.BrushConverter]::new().ConvertFromString("#a6e3a1")
+        param($sender, $e)
+        $script:tweakSelectionState[$sender.Tag] = $true
+
+        $parentGrid = $sender.Parent
+        $titleBlock = $parentGrid.Children |
+            Where-Object { $_ -is [System.Windows.Controls.StackPanel] } |
+            ForEach-Object { $_.Children[0] } |
+            Where-Object { $_ -is [System.Windows.Controls.TextBlock] } |
+            Select-Object -First 1
+
+        if ($titleBlock) {
+            $titleBlock.Foreground = [System.Windows.Media.BrushConverter]::new().ConvertFromString("#a6e3a1")
+        }
     })
 
     $checkbox.Add_Unchecked({
-        $script:tweakSelectionState[$this.Tag] = $false
-        $nameBlock.Foreground = [System.Windows.Media.BrushConverter]::new().ConvertFromString("#cdd6f4")
+        param($sender, $e)
+        $script:tweakSelectionState[$sender.Tag] = $false
+
+        $parentGrid = $sender.Parent
+        $titleBlock = $parentGrid.Children |
+            Where-Object { $_ -is [System.Windows.Controls.StackPanel] } |
+            ForEach-Object { $_.Children[0] } |
+            Where-Object { $_ -is [System.Windows.Controls.TextBlock] } |
+            Select-Object -First 1
+
+        if ($titleBlock) {
+            $titleBlock.Foreground = [System.Windows.Media.BrushConverter]::new().ConvertFromString("#cdd6f4")
+        }
     })
 
     [System.Windows.Controls.Grid]::SetColumn($leftPanel, 0)
