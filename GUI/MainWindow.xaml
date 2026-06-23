@@ -138,7 +138,8 @@
                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
                     <Button x:Name="BtnSelectAll" Content="Select All" Style="{StaticResource ActionButton}" Margin="0,0,8,0"/>
                     <Button x:Name="BtnDeselectAll" Content="Deselect All" Style="{StaticResource ActionButton}" Margin="0,0,8,0"/>
-                    <Button x:Name="BtnRecommended" Content="&#x2605; Recommended" Style="{StaticResource ActionButton}" Foreground="{StaticResource AccentYellow}"/>
+                    <Button x:Name="BtnRecommended" Content="&#x2605; Recommended" Style="{StaticResource ActionButton}" Foreground="{StaticResource AccentYellow}" Margin="0,0,8,0"/>
+                    <Button x:Name="BtnGameMode" Content="&#x1F3AE; Game Mode" Style="{StaticResource ActionButton}" Foreground="{StaticResource AccentGreen}"/>
                 </StackPanel>
             </Grid>
         </Border>

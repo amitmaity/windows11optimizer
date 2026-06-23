@@ -47,6 +47,7 @@ Import-Module (Join-Path $modulesDir "Bloatware.psm1") -Force
 Import-Module (Join-Path $modulesDir "Services.psm1") -Force
 Import-Module (Join-Path $modulesDir "UITweaks.psm1") -Force
 Import-Module (Join-Path $modulesDir "Performance.psm1") -Force
+Import-Module (Join-Path $modulesDir "Gaming.psm1") -Force
 Import-Module (Join-Path $modulesDir "BackupManager.psm1") -Force
 Import-Module (Join-Path $modulesDir "TweakRegistry.psm1") -Force
 
@@ -68,6 +69,7 @@ $statusText      = $window.FindName("StatusText")
 $btnSelectAll    = $window.FindName("BtnSelectAll")
 $btnDeselectAll  = $window.FindName("BtnDeselectAll")
 $btnRecommended  = $window.FindName("BtnRecommended")
+$btnGameMode     = $window.FindName("BtnGameMode")
 $btnApply        = $window.FindName("BtnApply")
 $btnRevert       = $window.FindName("BtnRevert")
 $btnViewBackups  = $window.FindName("BtnViewBackups")
@@ -320,6 +322,29 @@ $btnRecommended.Add_Click({
             $script:tweakCheckboxes[$tweak.Id].IsChecked = [bool]$tweak.Recommended
         }
     }
+})
+
+# ── GAME MODE: ONE-CLICK GAMING PROFILE ──
+
+$btnGameMode.Add_Click({
+    $gamingTweaks = $script:allTweaks | Where-Object { $_.Category -eq "Gaming" }
+    $selectedCount = 0
+    foreach ($tweak in $gamingTweaks) {
+        if ($tweak.Recommended -eq $true) {
+            $script:tweakSelectionState[$tweak.Id] = $true
+            $selectedCount++
+        }
+    }
+
+    # Jump to the Gaming category so the user can review and apply the profile
+    $gamingIndex = $script:categories.IndexOf("Gaming")
+    if ($gamingIndex -ge 0) {
+        $categoryList.SelectedIndex = $gamingIndex
+    } else {
+        Show-Category -Category "Gaming"
+    }
+
+    Set-Status -Text "Game Mode profile selected ($selectedCount tweaks) -- click 'Create Backup & Apply' to optimize for gaming." -Color "#a6e3a1"
 })
 
 # ── APPLY BUTTON ──
