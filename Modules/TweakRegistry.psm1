@@ -666,6 +666,153 @@ function Get-AllTweaks {
         )
     }
 
+    # ── GAMING ──
+
+    $tweaks += @{
+        Id = "game_gamemode"
+        Name = "Enable Windows Game Mode"
+        Description = "Turns on Game Mode so Windows prioritizes the active game and pauses background work"
+        Category = "Gaming"
+        Type = "Registry"
+        Recommended = $true
+        ApplyFunction = "Enable-WindowsGameMode"
+        RevertFunction = "Disable-WindowsGameMode"
+        DetectFunction = "Get-WindowsGameModeStatus"
+        RegistryKeys = @(
+            @{ Path = "HKCU:\SOFTWARE\Microsoft\GameBar"; Name = "AllowAutoGameMode" },
+            @{ Path = "HKCU:\SOFTWARE\Microsoft\GameBar"; Name = "AutoGameModeEnabled" }
+        )
+    }
+
+    $tweaks += @{
+        Id = "game_hags"
+        Name = "Enable Hardware GPU Scheduling"
+        Description = "Enables Hardware-Accelerated GPU Scheduling (HAGS) to reduce latency (requires reboot)"
+        Category = "Gaming"
+        Type = "Registry"
+        Recommended = $true
+        ApplyFunction = "Enable-GpuScheduling"
+        RevertFunction = "Disable-GpuScheduling"
+        DetectFunction = "Get-GpuSchedulingStatus"
+        RegistryKeys = @(
+            @{ Path = "HKLM:\SYSTEM\CurrentControlSet\Control\GraphicsDrivers"; Name = "HwSchMode" }
+        )
+    }
+
+    $tweaks += @{
+        Id = "game_taskprio"
+        Name = "Prioritize Games Scheduling"
+        Description = "Raises the CPU/GPU scheduling priority Windows gives to games via the multimedia profile"
+        Category = "Gaming"
+        Type = "Registry"
+        Recommended = $true
+        ApplyFunction = "Enable-GamesTaskPriority"
+        RevertFunction = "Disable-GamesTaskPriority"
+        DetectFunction = "Get-GamesTaskPriorityStatus"
+        RegistryKeys = @(
+            @{ Path = "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Games"; Name = "GPU Priority" },
+            @{ Path = "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Games"; Name = "Priority" },
+            @{ Path = "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Games"; Name = "Scheduling Category" },
+            @{ Path = "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Games"; Name = "SFIO Priority" }
+        )
+    }
+
+    $tweaks += @{
+        Id = "game_responsiveness"
+        Name = "Reduce Background CPU Reservation"
+        Description = "Lowers SystemResponsiveness so games get more CPU instead of reserving it for background tasks"
+        Category = "Gaming"
+        Type = "Registry"
+        Recommended = $true
+        ApplyFunction = "Enable-GamingResponsiveness"
+        RevertFunction = "Disable-GamingResponsiveness"
+        DetectFunction = "Get-GamingResponsivenessStatus"
+        RegistryKeys = @(
+            @{ Path = "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile"; Name = "SystemResponsiveness" }
+        )
+    }
+
+    $tweaks += @{
+        Id = "game_powerthrottle"
+        Name = "Disable Power Throttling"
+        Description = "Stops Windows from throttling CPU power to background-detected processes, keeping clocks high"
+        Category = "Gaming"
+        Type = "Registry"
+        Recommended = $true
+        ApplyFunction = "Disable-PowerThrottling"
+        RevertFunction = "Enable-PowerThrottling"
+        DetectFunction = "Get-PowerThrottlingStatus"
+        RegistryKeys = @(
+            @{ Path = "HKLM:\SYSTEM\CurrentControlSet\Control\Power\PowerThrottling"; Name = "PowerThrottlingOff" }
+        )
+    }
+
+    $tweaks += @{
+        Id = "game_dvr"
+        Name = "Disable Game DVR Recording"
+        Description = "Turns off background Game DVR recording that can reduce in-game frame rates"
+        Category = "Gaming"
+        Type = "Registry"
+        Recommended = $true
+        ApplyFunction = "Disable-GameDvrRecording"
+        RevertFunction = "Enable-GameDvrRecording"
+        DetectFunction = "Get-GameDvrRecordingStatus"
+        RegistryKeys = @(
+            @{ Path = "HKCU:\System\GameConfigStore"; Name = "GameDVR_Enabled" },
+            @{ Path = "HKLM:\SOFTWARE\Policies\Microsoft\Windows\GameDVR"; Name = "AllowGameDVR" }
+        )
+    }
+
+    $tweaks += @{
+        Id = "game_ultimateplan"
+        Name = "Ultimate Performance Power Plan"
+        Description = "Unlocks and activates the hidden Ultimate Performance power plan for maximum responsiveness"
+        Category = "Gaming"
+        Type = "Custom"
+        Recommended = $true
+        ApplyFunction = "Enable-UltimatePerformancePower"
+        RevertFunction = "Enable-BalancedPower"
+        DetectFunction = "Get-UltimatePerformancePowerStatus"
+        SnapshotFunction = "Get-ActivePowerSchemeState"
+        RestoreStateFunction = "Restore-PowerSchemeState"
+        RegistryKeys = @()
+    }
+
+    $tweaks += @{
+        Id = "game_fso"
+        Name = "Disable Fullscreen Optimizations"
+        Description = "Forces true exclusive fullscreen for games, which can lower input lag (test per game)"
+        Category = "Gaming"
+        Type = "Registry"
+        Recommended = $false
+        ApplyFunction = "Disable-FullscreenOptimizations"
+        RevertFunction = "Enable-FullscreenOptimizations"
+        DetectFunction = "Get-FullscreenOptimizationsStatus"
+        RegistryKeys = @(
+            @{ Path = "HKCU:\System\GameConfigStore"; Name = "GameDVR_FSEBehaviorMode" },
+            @{ Path = "HKCU:\System\GameConfigStore"; Name = "GameDVR_HonorUserFSEBehaviorMode" },
+            @{ Path = "HKCU:\System\GameConfigStore"; Name = "GameDVR_DXGIHonorFSEWindowsCompatible" },
+            @{ Path = "HKCU:\System\GameConfigStore"; Name = "GameDVR_EFSEFeatureFlags" }
+        )
+    }
+
+    $tweaks += @{
+        Id = "game_xboxbar"
+        Name = "Enable Xbox Game Bar"
+        Description = "Re-enables the Xbox Game Bar overlay and clip capture for screenshots, recording, and widgets"
+        Category = "Gaming"
+        Type = "Registry"
+        Recommended = $false
+        ApplyFunction = "Enable-XboxGameBar"
+        RevertFunction = "Disable-XboxGameBar"
+        DetectFunction = "Get-XboxGameBarStatus"
+        RegistryKeys = @(
+            @{ Path = "HKCU:\SOFTWARE\Microsoft\GameBar"; Name = "UseNexusForGameBarEnabled" },
+            @{ Path = "HKCU:\System\GameConfigStore"; Name = "GameDVR_Enabled" },
+            @{ Path = "HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\GameDVR"; Name = "AppCaptureEnabled" }
+        )
+    }
+
     return $tweaks
 }
 
@@ -677,7 +824,8 @@ function Get-TweakCategories {
         "Bloatware",
         "Services",
         "UI & Taskbar",
-        "Performance"
+        "Performance",
+        "Gaming"
     )
 }
 

@@ -4,7 +4,8 @@ A PowerShell-based Windows 11 debloating and optimization tool with a modern WPF
 
 ## Features
 
-- **65+ tweaks** organized into 7 categories
+- **80+ tweaks** organized into 8 categories
+- **One-click Game Mode** that selects a curated gaming-optimization profile
 - **Dark-themed WPF GUI** with category sidebar and tweak cards
 - **Automatic backup** before every change (JSON snapshots)
 - **One-click revert** to restore any previous state
@@ -24,6 +25,10 @@ A PowerShell-based Windows 11 debloating and optimization tool with a modern WPF
 3. Browse categories in the left sidebar
 4. Check the tweaks you want to apply across any categories you want
 5. Click **Create Backup & Apply**
+
+To quickly tune the system for gaming, click the **🎮 Game Mode** button in the
+header. It jumps to the **Gaming** category and pre-selects the recommended
+gaming tweaks for you -- then just review and click **Create Backup & Apply**.
 
 If PowerShell script execution is blocked, open PowerShell as Admin and run:
 
@@ -119,6 +124,25 @@ Clipchamp, News, Weather, Xbox App, Xbox Bar, Xbox Identity, Xbox Speech, Solita
 | Clean Temporary Files | Removes temp/prefetch files (not reversible) |
 | Disable Mouse Acceleration | Sets raw mouse input |
 
+### Gaming (9 tweaks)
+
+Tune Windows 11 for low-latency, high-FPS gaming. Click the **🎮 Game Mode**
+button in the header to auto-select all recommended tweaks in this category.
+
+| Tweak | Description |
+|-------|-------------|
+| Enable Windows Game Mode | Prioritizes the active game and pauses background work |
+| Enable Hardware GPU Scheduling | Turns on HAGS to reduce latency (requires reboot) |
+| Prioritize Games Scheduling | Raises the CPU/GPU scheduling priority for games |
+| Reduce Background CPU Reservation | Lowers `SystemResponsiveness` so games get more CPU |
+| Disable Power Throttling | Keeps CPU clocks high instead of throttling processes |
+| Disable Game DVR Recording | Stops background recording that can lower frame rates |
+| Ultimate Performance Power Plan | Unlocks and activates the hidden Ultimate Performance plan |
+| Disable Fullscreen Optimizations* | Forces exclusive fullscreen, which can lower input lag |
+| Enable Xbox Game Bar* | Re-enables the Game Bar overlay, clip capture, and widgets |
+
+*Not recommended by default -- test per game / enable only if you want the overlay.
+
 ## Backup & Revert
 
 Every time you click **Create Backup & Apply**, the tool:
@@ -148,6 +172,7 @@ Modules/
   Services.psm1              Windows service management
   UITweaks.psm1              Taskbar, widgets, context menu functions
   Performance.psm1           Visual effects, power plan, cleanup
+  Gaming.psm1                Game Mode, GPU scheduling, gaming optimizations
   BackupManager.psm1         Backup/restore engine
 backups/                     Auto-created backup storage
 ```
